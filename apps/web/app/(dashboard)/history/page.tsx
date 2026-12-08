@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEvaluations } from "@/hooks/use-evaluations";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -52,9 +53,22 @@ export default function HistoryPage() {
       </div>
 
       {evaluations.length === 0 && (
-        <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
-          No evaluations yet. Upload a resume to get started.
-        </div>
+        <Card className="border-dashed">
+          <CardContent className="flex flex-col items-center justify-center gap-4 py-12 text-center">
+            <div className="rounded-full bg-muted p-3">
+              <Clock className="h-6 w-6 text-muted-foreground" />
+            </div>
+            <div className="space-y-1">
+              <p className="text-sm font-medium">No evaluations yet</p>
+              <p className="text-sm text-muted-foreground">
+                Upload a resume to get your first detailed evaluation.
+              </p>
+            </div>
+            <Button asChild>
+              <Link href="/upload">Upload a resume</Link>
+            </Button>
+          </CardContent>
+        </Card>
       )}
 
       <div className="space-y-2">
