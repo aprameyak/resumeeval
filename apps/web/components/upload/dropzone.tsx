@@ -25,11 +25,6 @@ function isAcceptedResume(file: File) {
   return extensionOk && typeOk;
 }
 
-/**
- * Drop target for a resume file.
- * Accepts PDF and DOCX files up to 10MB, then uploads the selected file.
- * The component takes no props.
- */
 export function ResumeDropzone() {
   const { upload, isUploading, progress, reset } = useUpload();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
