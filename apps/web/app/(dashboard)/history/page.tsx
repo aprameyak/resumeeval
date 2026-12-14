@@ -53,13 +53,16 @@ export default function HistoryPage() {
       </div>
 
       {evaluations.length === 0 && (
-        <Card className="border-dashed">
+        <Card className="border-dashed" role="status">
+          <CardHeader className="items-center pb-0">
+            <CardTitle className="text-sm font-medium">No evaluations yet</CardTitle>
+          </CardHeader>
           <CardContent className="flex flex-col items-center justify-center gap-4 py-12 text-center">
             <div className="rounded-full bg-muted p-3">
               <Clock className="h-6 w-6 text-muted-foreground" />
             </div>
             <div className="space-y-1">
-              <p className="text-sm font-medium">No evaluations yet</p>
+              <p className="text-sm font-medium">Upload a resume to start your history</p>
               <p className="text-sm text-muted-foreground">
                 Upload a resume to get your first detailed evaluation.
               </p>
