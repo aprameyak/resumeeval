@@ -9,14 +9,22 @@ import {
 } from "recharts";
 import type { Evaluation } from "@/types/api";
 import { SCORE_WEIGHTS } from "@/types/api";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface ScoreRadarChartProps {
   evaluation: Evaluation;
   comparison?: Evaluation;
+  loading?: boolean;
 }
 
-export function ScoreRadarChart({ evaluation, comparison }: ScoreRadarChartProps) {
-  if (!evaluation.scores) return null;
+export function ScoreRadarChart({ evaluation, comparison, loading }: ScoreRadarChartProps) {
+  if (loading || !evaluation.scores) {
+    return (
+      <div className="flex h-[260px] items-center justify-center" aria-busy="true" aria-label="Loading score chart">
+        <Skeleton className="h-44 w-44 rounded-full" />
+      </div>
+    );
+  }
 
   const data = (Object.entries(SCORE_WEIGHTS) as [keyof typeof SCORE_WEIGHTS, (typeof SCORE_WEIGHTS)[keyof typeof SCORE_WEIGHTS]][]).map(
     ([key, meta]) => ({
