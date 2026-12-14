@@ -7,12 +7,23 @@ import { cn, formatBytes } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useUpload } from "@/hooks/use-upload";
+import { toast } from "sonner";
 
 const MAX_SIZE = 10 * 1024 * 1024; // 10MB
 const ACCEPTED = {
   "application/pdf": [".pdf"],
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
 };
+
+function isAcceptedResume(file: File) {
+  const name = file.name.toLowerCase();
+  const extensionOk = name.endsWith(".pdf") || name.endsWith(".docx");
+  const typeOk =
+    file.type === "" ||
+    file.type === "application/pdf" ||
+    file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  return extensionOk && typeOk;
+}
 
 /**
  * Drop target for a resume file.
@@ -30,12 +41,23 @@ export function ResumeDropzone() {
       if (rejected.length > 0) {
         const err = rejected[0].errors[0];
         if (err.code === "file-too-large") setError(`File too large. Maximum size is ${MAX_SIZE / 1024 / 1024}MB`);
-        else if (err.code === "file-invalid-type") setError("Only PDF and DOCX files are accepted");
+        else if (err.code === "file-invalid-type") {
+          const message = "Only PDF and DOCX files are accepted";
+          setError(message);
+          toast.error(message);
+        }
         else setError(err.message);
         return;
       }
       if (accepted.length > 0) {
-        setSelectedFile(accepted[0]);
+        const file = accepted[0];
+        if (!isAcceptedResume(file)) {
+          const message = "Only PDF and DOCX files are accepted";
+          setError(message);
+          toast.error(message);
+          return;
+        }
+        setSelectedFile(file);
       }
     },
     []
@@ -51,6 +73,12 @@ export function ResumeDropzone() {
 
   const handleUpload = async () => {
     if (!selectedFile) return;
+    if (!isAcceptedResume(selectedFile)) {
+      const message = "Only PDF and DOCX files are accepted";
+      setError(message);
+      toast.error(message);
+      return;
+    }
     setError(null);
     try {
       await upload(selectedFile);
