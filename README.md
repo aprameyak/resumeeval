@@ -30,3 +30,39 @@
 - **Database**: PostgreSQL 16, Redis 7
 - **AI**: Google Gemini API
 - **Infrastructure**: Docker Compose, Turborepo
+
+## Local Development
+
+Copy `.env.example` to `.env` and fill in the values you need.
+
+Backend variables used by `apps/api`:
+
+- `DATABASE_URL` points at PostgreSQL.
+- `REDIS_URL` points at Redis.
+- `SECRET_KEY` signs auth tokens.
+- `GEMINI_API_KEY` is used by the evaluation engine.
+- `STORAGE_BACKEND` is `local` for development.
+- `LOCAL_UPLOAD_PATH` is where uploaded resumes are stored.
+
+The web app uses `NEXT_PUBLIC_API_URL` for the API base URL. It defaults to `http://localhost:8000`.
+
+Start the development services:
+
+```bash
+docker compose -f docker-compose.dev.yml up --build
+```
+
+Then apply database migrations from the API container or a local API environment:
+
+```bash
+cd apps/api
+alembic upgrade head
+```
+
+Alembic reads `DATABASE_URL` from the environment. The API listens on port 8000. Start the web app separately:
+
+```bash
+cd apps/web
+npm install
+npm run dev
+```
