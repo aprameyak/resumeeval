@@ -21,16 +21,26 @@ export default function HistoryPage() {
   const { data, isLoading } = useEvaluations();
   const [expanded, setExpanded] = useState<string | null>(null);
   const [downloading, setDownloading] = useState<string | null>(null);
+  const [failedDownload, setFailedDownload] = useState<string | null>(null);
 
   const evaluations = data?.evaluations ?? [];
 
   const handleDownload = async (evaluation: Evaluation) => {
     if (evaluation.status !== "completed") return;
     setDownloading(evaluation.id);
+    setFailedDownload(null);
     try {
       await reportsApi.download(evaluation.id, evaluation.candidate_name || "resume");
     } catch {
-      toast.error("Failed to download report");
+      setFailedDownload(evaluation.id);
+      toast.error("Failed to download report", {
+        action: {
+          label: "Retry",
+          onClick: () => {
+            void handleDownload(evaluation);
+          },
+        },
+      });
     } finally {
       setDownloading(null);
     }
@@ -108,6 +118,16 @@ export default function HistoryPage() {
                   ) : (
                     <Download className="h-3.5 w-3.5" />
                   )}
+                </Button>
+              )}
+              {failedDownload === evaluation.id && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-7 shrink-0"
+                  onClick={(e) => { e.stopPropagation(); handleDownload(evaluation); }}
+                >
+                  Retry
                 </Button>
               )}
               {expanded === evaluation.id ? (
