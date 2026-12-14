@@ -6,6 +6,7 @@ import { cn, scoreColor } from "@/lib/utils";
 import type { Evaluation } from "@/types/api";
 import { SCORE_WEIGHTS } from "@/types/api";
 import { GitBranch, FolderGit2, Briefcase, Code2 } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const CATEGORY_ICONS = {
   open_source: GitBranch,
@@ -16,10 +17,27 @@ const CATEGORY_ICONS = {
 
 interface CategoryBreakdownProps {
   evaluation: Evaluation;
+  loading?: boolean;
 }
 
-export function CategoryBreakdown({ evaluation }: CategoryBreakdownProps) {
-  if (!evaluation.scores) return null;
+export function CategoryBreakdown({ evaluation, loading }: CategoryBreakdownProps) {
+  if (loading || !evaluation.scores) {
+    return (
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2" aria-busy="true" aria-label="Loading category scores">
+        {[0, 1, 2, 3].map((row) => (
+          <Card key={row} className="h-full">
+            <CardHeader className="pb-2">
+              <Skeleton className="h-4 w-32" />
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <Skeleton className="h-1.5 w-full" />
+              <Skeleton className="h-3 w-5/6" />
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    );
+  }
 
   const categories = (
     Object.entries(SCORE_WEIGHTS) as [keyof typeof SCORE_WEIGHTS, (typeof SCORE_WEIGHTS)[keyof typeof SCORE_WEIGHTS]][]
