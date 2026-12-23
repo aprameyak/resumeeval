@@ -17,6 +17,7 @@ export function Header({ title }: HeaderProps) {
         <Button
           variant="ghost"
           size="icon"
+          aria-label="Toggle theme"
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           className="h-8 w-8"
         >
