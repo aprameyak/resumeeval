@@ -4,6 +4,15 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { resumesApi } from "@/lib/api";
 import { toast } from "sonner";
 
+/**
+ * Uploads a resume and starts its evaluation.
+ *
+ * @returns `upload(file)`, `isUploading`, `progress` (percent) and `reset()`.
+ *
+ * @example
+ * const { upload, isUploading, progress } = useUpload();
+ * await upload(file);
+ */
 export function useUpload() {
   const [progress, setProgress] = useState(0);
   const qc = useQueryClient();
