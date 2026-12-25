@@ -34,6 +34,7 @@ BG_LIGHT = colors.HexColor("#f8fafc")
 
 
 def _score_color(score: float, max_val: float) -> colors.Color:
+    """Success, warning or danger color for a score out of max_val."""
     pct = score / max_val if max_val else 0
     if pct >= 0.75:
         return SUCCESS
