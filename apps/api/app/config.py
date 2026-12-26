@@ -32,7 +32,7 @@ class Settings(BaseSettings):
 
     # AI / Hiring Agent
     GEMINI_API_KEY: Optional[str] = None
-    DEFAULT_MODEL: str = "gemini-2.0-flash"
+    DEFAULT_MODEL: str = "gemini-3.8-flash"
     LLM_PROVIDER: str = "gemini"
 
     # GitHub
