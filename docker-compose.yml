@@ -54,7 +54,7 @@ services:
       S3_BUCKET_NAME: ${S3_BUCKET_NAME:-}
       S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      DEFAULT_MODEL: ${DEFAULT_MODEL:-gemini-2.0-flash}
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-gemini-3.8-flash}
       LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
       HIRING_AGENT_PATH: /app/hiring-agent
@@ -82,7 +82,7 @@ services:
       STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
       LOCAL_UPLOAD_PATH: /app/uploads
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      DEFAULT_MODEL: ${DEFAULT_MODEL:-gemini-2.0-flash}
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-gemini-3.8-flash}
       LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
       HIRING_AGENT_PATH: /app/hiring-agent

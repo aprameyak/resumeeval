@@ -30,7 +30,7 @@ services:
       LOCAL_UPLOAD_PATH: /app/uploads
       HIRING_AGENT_PATH: /app/hiring-agent
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      DEFAULT_MODEL: ${DEFAULT_MODEL:-gemini-2.0-flash}
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-gemini-3.8-flash}
       LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
       FRONTEND_URL: http://localhost:3000
@@ -55,7 +55,7 @@ services:
       LOCAL_UPLOAD_PATH: /app/uploads
       HIRING_AGENT_PATH: /app/hiring-agent
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      DEFAULT_MODEL: ${DEFAULT_MODEL:-gemini-2.0-flash}
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-gemini-3.8-flash}
       LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
     volumes:
