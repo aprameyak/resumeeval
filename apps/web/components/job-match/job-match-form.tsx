@@ -48,7 +48,8 @@ export function JobMatchForm({ onResult }: JobMatchFormProps) {
         <Label>Resume</Label>
         <select
           {...register("resume_id")}
-          className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          aria-invalid={!!errors.resume_id}
+          className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring aria-[invalid=true]:border-destructive"
         >
           <option value="">Select a resume...</option>
           {resumes.map((r) => (
@@ -75,6 +76,7 @@ export function JobMatchForm({ onResult }: JobMatchFormProps) {
         <Label>Job Description</Label>
         <Textarea
           {...register("job_description")}
+          aria-invalid={!!errors.job_description}
           placeholder="Paste the full job description here..."
           rows={10}
           className="resize-none"
